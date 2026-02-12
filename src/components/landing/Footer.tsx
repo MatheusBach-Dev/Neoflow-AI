@@ -19,39 +19,16 @@ const Footer = () => {
               Inovação, segurança e resultados.
             </p>
             <div className="flex items-center gap-4">
-              <a href="#" className="text-stability hover:text-future transition-colors duration-300">
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-stability hover:text-future transition-colors duration-300">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-stability hover:text-future transition-colors duration-300">
+              <a href="https://www.instagram.com/neoflow.ia/" className="text-stability hover:text-future transition-colors duration-300">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="#" className="text-stability hover:text-future transition-colors duration-300">
-                <Github className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Links */}
-          <div>
-            <h4 className="font-semibold text-lg mb-6">Produto</h4>
-            <ul className="space-y-3">
-              {["Funcionalidades", "Integrações", "Preços", "Roadmap", "Atualizações"].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-stability hover:text-future transition-colors duration-300">
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            </div> 
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-6">Empresa</h4>
+            <h4 className="font-semibold text-lg mb-6">Menu</h4>
             <ul className="space-y-3">
-              {["Sobre nós", "Carreiras", "Blog", "Imprensa", "Parceiros"].map((item) => (
+              {["Sobre nós", "Parceiros", "Nossos Serviços",].map((item) => (
                 <li key={item}>
                   <a href="#" className="text-stability hover:text-future transition-colors duration-300">
                     {item}
@@ -68,19 +45,19 @@ const Footer = () => {
               <li className="flex items-center gap-3 text-stability">
                 <Mail className="w-5 h-5 text-security" />
                 <a href="mailto:contato@neoflow.ai" className="hover:text-future transition-colors duration-300">
-                  contato@neoflow.ai
+                  expcontato@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-3 text-stability">
                 <Phone className="w-5 h-5 text-security" />
                 <a href="tel:+5511999999999" className="hover:text-future transition-colors duration-300">
-                  +55 11 99999-9999
+                  +55 31 9398-9434
                 </a>
               </li>
               <li className="flex items-start gap-3 text-stability">
                 <MapPin className="w-5 h-5 text-security flex-shrink-0" />
                 <span>
-                  São Paulo, SP<br />Brasil
+                  Belo Horizonte, BH<br />Brasil
                 </span>
               </li>
             </ul>
@@ -91,19 +68,8 @@ const Footer = () => {
       {/* Bottom Bar */}
       <div className="border-t border-stability/20">
         <div className="container px-4 py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-stability text-sm">
-            <p>© 2024 Neoflow AI. Todos os direitos reservados.</p>
-            <div className="flex items-center gap-6">
-              <a href="#" className="hover:text-future transition-colors duration-300">
-                Termos de Uso
-              </a>
-              <a href="#" className="hover:text-future transition-colors duration-300">
-                Política de Privacidade
-              </a>
-              <a href="#" className="hover:text-future transition-colors duration-300">
-                Cookies
-              </a>
-            </div>
+          <div className="flex md:flex-row items-center justify-between gap-4 text-stability text-sm">
+            <p>© 2026 Neoflow AI. Todos os direitos reservados.</p>
           </div>
         </div>
       </div>

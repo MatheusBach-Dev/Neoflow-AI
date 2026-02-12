@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { HelpCircle } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const faqs = [
   {
@@ -20,17 +21,7 @@ const faqs = [
   {
     question: "Meus dados estão seguros com a Neoflow AI?",
     answer:
-      "Absolutamente. Utilizamos criptografia de ponta a ponta, armazenamento seguro em servidores certificados, e estamos em total conformidade com a LGPD. Seus dados nunca são compartilhados com terceiros.",
-  },
-  {
-    question: "Posso testar antes de contratar?",
-    answer:
-      "Sim! Oferecemos um período de teste gratuito de 14 dias com acesso completo às funcionalidades do plano Pro. Não é necessário cartão de crédito para começar.",
-  },
-  {
-    question: "Quais integrações estão disponíveis?",
-    answer:
-      "Integramos com as principais ferramentas do mercado: WhatsApp, Slack, Microsoft Teams, Salesforce, HubSpot, e muitas outras. Nossa API REST também permite integrações personalizadas.",
+      "Sim. Utilizamos criptografia de ponta a ponta, armazenamento seguro em servidores certificados, e estamos em total conformidade com a LGPD. Seus dados nunca são compartilhados com terceiros.",
   },
   {
     question: "Como funciona o suporte técnico?",
@@ -40,11 +31,13 @@ const faqs = [
 ];
 
 const FAQSection = () => {
+  const { ref, isVisible } = useScrollReveal();
+
   return (
-    <section id="faq" className="py-24 bg-background">
+    <section ref={ref} id="faq" className="py-24 bg-background">
       <div className="container px-4">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <span className="text-security font-semibold text-sm uppercase tracking-wider">
             FAQ
           </span>
@@ -59,7 +52,7 @@ const FAQSection = () => {
         </div>
 
         {/* FAQ Accordion */}
-        <div className="max-w-3xl mx-auto">
+        <div className={`max-w-3xl mx-auto transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <Accordion type="single" collapsible className="space-y-4">
             {faqs.map((faq, index) => (
               <AccordionItem

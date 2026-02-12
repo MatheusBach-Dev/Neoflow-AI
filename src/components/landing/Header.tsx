@@ -17,6 +17,7 @@ const Header = () => {
 
   const navLinks = [
     { label: "Serviços", href: "#services" },
+    { label: "Parceiros", href: "#partners" },
     { label: "Preços", href: "#pricing" },
     { label: "FAQ", href: "#faq" },
   ];
@@ -31,7 +32,6 @@ const Header = () => {
     >
       <div className="container px-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
           <a href="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-future flex items-center justify-center group-hover:shadow-lg group-hover:shadow-future/30 transition-all duration-300">
               <Sparkles className="w-5 h-5 text-primary-foreground" />
@@ -41,8 +41,7 @@ const Header = () => {
             </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -54,17 +53,9 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" className="text-stability hover:text-future">
-              Entrar
-            </Button>
-            <Button variant="hero" size="default">
-              Começar Grátis
-            </Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             className="md:hidden text-primary-foreground p-2"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -77,7 +68,7 @@ const Header = () => {
           </button>
         </div>
 
-        {/* Mobile Menu */}
+
         {isMobileMenuOpen && (
           <div className="md:hidden absolute top-full left-0 right-0 bg-dark/98 backdrop-blur-md border-b border-stability/20 py-6 animate-fade-in">
             <nav className="flex flex-col items-center gap-6">
@@ -96,7 +87,7 @@ const Header = () => {
                   Entrar
                 </Button>
                 <Button variant="hero" size="lg">
-                  Começar Grátis
+                  Fale conosco
                 </Button>
               </div>
             </nav>

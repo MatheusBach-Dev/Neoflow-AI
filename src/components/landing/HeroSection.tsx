@@ -11,11 +11,9 @@ const HeroSection = () => {
         <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-security/20 rounded-full blur-3xl animate-float animation-delay-400" />
       </div>
 
-      {/* Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
 
       <div className="container relative z-10 flex flex-col items-center justify-center min-h-screen text-center px-4">
-        {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-full px-4 py-2 mb-8 animate-fade-up">
           <Sparkles className="w-4 h-4 text-future" />
           <span className="text-primary-foreground text-sm font-medium">
@@ -23,7 +21,6 @@ const HeroSection = () => {
           </span>
         </div>
 
-        {/* Main Title */}
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-primary-foreground max-w-5xl leading-tight mb-6 animate-fade-up animation-delay-200">
           Transforme seu negócio com{" "}
           <span className="text-gradient">Neoflow AI</span>
@@ -37,35 +34,31 @@ const HeroSection = () => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 animate-fade-up animation-delay-600">
-          <Button variant="hero" size="xl">
-            Começar Agora
-            <ArrowRight className="w-5 h-5" />
-          </Button>
-          <Button variant="heroOutline" size="xl">
-            Ver Demonstração
+          <Button variant="hero" size="xl" className="group relative overflow-hidden">
+            <span className="relative z-10 flex items-center gap-2">
+              Começar Agora
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </span>
+            <span className="absolute inset-0 bg-gradient-to-r from-future to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </Button>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-8 md:gap-16 mt-20 animate-fade-up animation-delay-600">
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary-foreground">500+</div>
-            <div className="text-stability text-sm mt-1">Empresas Ativas</div>
+            <div className="text-3xl md:text-4xl font-bold text-primary-foreground">+30</div>
+            <div className="text-stability text-sm mt-1">Automações Criadas</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary-foreground">99.9%</div>
-            <div className="text-stability text-sm mt-1">Uptime Garantido</div>
+            <div className="text-3xl md:text-4xl font-bold text-primary-foreground">100%</div>
+            <div className="text-stability text-sm mt-1">Disponibilidade</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-primary-foreground">10M+</div>
-            <div className="text-stability text-sm mt-1">Requisições/dia</div>
+            <div className="text-3xl md:text-4xl font-bold text-primary-foreground">+5</div>
+            <div className="text-stability text-sm mt-1">Clientes Atendidos</div>
           </div>
         </div>
-      </div>
-
-      {/* Bottom Gradient */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
-    </section>
+      </div>    </section>
   );
 };
 

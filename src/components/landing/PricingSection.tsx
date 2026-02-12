@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+import GlareHover from "@/components/ui/GlareHover";
 
 const plans = [
   {
@@ -53,11 +55,13 @@ const plans = [
 ];
 
 const PricingSection = () => {
+  const { ref, isVisible } = useScrollReveal();
+
   return (
-    <section id="pricing" className="py-24 bg-muted/30">
+    <section ref={ref} id="pricing" className="py-24 bg-muted/30">
       <div className="container px-4">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <span className="text-security font-semibold text-sm uppercase tracking-wider">
             Planos & Preços
           </span>
@@ -73,14 +77,25 @@ const PricingSection = () => {
 
         {/* Pricing Cards */}
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {plans.map((plan) => (
-            <div
+          {plans.map((plan, index) => (
+            <GlareHover
               key={plan.name}
-              className={`relative bg-card rounded-2xl p-8 border-2 transition-all duration-300 hover:-translate-y-2 ${
+              width="100%"
+              height="100%"
+              background="transparent"
+              borderRadius="1rem"
+              borderColor="transparent"
+              glareColor="#6383e3"
+              glareOpacity={0.3}
+              glareAngle={-30}
+              glareSize={300}
+              transitionDuration={1200}
+              className={`relative rounded-2xl p-8 border-2 transition-all duration-700 hover:-translate-y-2 ${
                 plan.popular
                   ? "border-primary shadow-2xl shadow-future/20 scale-105"
                   : "border-border hover:border-security/50"
-              }`}
+              } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+              style={{ transitionDelay: isVisible ? `${index * 150}ms` : '0ms', background: 'hsl(var(--card))' }}
             >
               {/* Popular Badge */}
               {plan.popular && (
@@ -123,7 +138,7 @@ const PricingSection = () => {
               >
                 {plan.name === "Enterprise" ? "Falar com Vendas" : "Começar Agora"}
               </Button>
-            </div>
+            </GlareHover>
           ))}
         </div>
       </div>

@@ -1,44 +1,47 @@
-import { Bot, Brain, Shield, Zap, BarChart3, Workflow } from "lucide-react";
+import { Bot, Brain, Shield, Zap, BarChart3, Workflow, Video, Code } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const services = [
   {
     icon: Bot,
     title: "Chatbots Inteligentes",
-    description: "Automatize o atendimento ao cliente com chatbots que entendem contexto e aprendem continuamente.",
+    description: "Automatize o atendimento com chatbots baseados em IA, capazes de entender contexto, aprender com interações e atender clientes 24/7 em múltiplos canais.",
   },
   {
     icon: Brain,
-    title: "Machine Learning",
-    description: "Modelos personalizados que se adaptam às necessidades específicas do seu negócio.",
+    title: "Inteligência Artificial & Machine Learning",
+    description: "Desenvolvemos soluções de IA personalizadas para análise de dados, automação inteligente, recomendações e tomada de decisões estratégicas.",
   },
   {
-    icon: Shield,
-    title: "Segurança Avançada",
-    description: "Proteção de dados com criptografia de ponta e conformidade com LGPD.",
+    icon: Video,
+    title: "Edição de Vídeo & Conteúdo Digital",
+    description: "Criamos vídeos profissionais e conteúdos visuais impactantes, unindo criatividade e tecnologia para fortalecer sua marca e engajar seu público.",
   },
   {
     icon: Zap,
     title: "Automação de Processos",
-    description: "Reduza tarefas manuais e aumente a eficiência operacional em até 80%.",
+    description: "Eliminamos tarefas manuais com automações inteligentes, aumentando a eficiência operacional, reduzindo erros e otimizando tempo e custos.",
   },
   {
     icon: BarChart3,
-    title: "Analytics Preditivo",
-    description: "Antecipe tendências e tome decisões baseadas em dados em tempo real.",
+    title: "Análise de Dados & Insights",
+    description: "Transformamos dados em informações estratégicas, com análises, métricas e previsões que apoiam decisões rápidas e assertivas.",
   },
   {
-    icon: Workflow,
-    title: "Integrações",
-    description: "Conecte com suas ferramentas favoritas através de APIs robustas e flexíveis.",
+    icon: Code,
+    title: "Desenvolvimento de Software & Integrações",
+    description: "Conectamos sistemas, plataformas e ferramentas por meio de APIs e softwares sob medida, criando soluções escaláveis, seguras e totalmente integradas ao seu negócio.",
   },
 ];
 
 const ServicesSection = () => {
+  const { ref, isVisible } = useScrollReveal();
+
   return (
-    <section id="services" className="py-24 bg-background">
+    <section ref={ref} id="services" className="py-24 bg-background">
       <div className="container px-4">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <span className="text-security font-semibold text-sm uppercase tracking-wider">
             Nossos Serviços
           </span>
@@ -57,8 +60,8 @@ const ServicesSection = () => {
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="group relative bg-card border border-border rounded-2xl p-8 hover:border-security/50 hover:shadow-xl hover:shadow-security/10 transition-all duration-300 hover:-translate-y-2"
-              style={{ animationDelay: `${index * 100}ms` }}
+              className={`group relative bg-card border border-border rounded-2xl p-8 hover:border-security/50 hover:shadow-xl hover:shadow-security/10 transition-all duration-700 hover:-translate-y-2 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+              style={{ transitionDelay: isVisible ? `${index * 100}ms` : '0ms' }}
             >
               {/* Icon */}
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-secondary/30 text-security mb-6 group-hover:bg-security group-hover:text-security-foreground transition-all duration-300">
