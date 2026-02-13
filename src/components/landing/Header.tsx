@@ -25,7 +25,7 @@ const Header = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+        isScrolled || isMobileMenuOpen
           ? "bg-dark/95 backdrop-blur-md border-b border-stability/20 py-4"
           : "bg-transparent py-6"
       }`}
