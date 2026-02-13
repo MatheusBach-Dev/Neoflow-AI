@@ -70,26 +70,18 @@ const Header = () => {
 
 
         {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-dark/98 backdrop-blur-md border-b border-stability/20 py-6 animate-fade-in">
+          <div className="md:hidden absolute top-full left-0 right-0 bg-dark backdrop-blur-md border-b border-stability/20 py-6 animate-fade-in shadow-xl">
             <nav className="flex flex-col items-center gap-6">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-stability hover:text-future transition-colors duration-300 font-medium text-lg"
+                  className="text-primary-foreground hover:text-future transition-colors duration-300 font-medium text-lg"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="flex flex-col items-center gap-4 pt-4 border-t border-stability/20 w-full">
-                <Button variant="ghost" className="text-stability hover:text-future">
-                  Entrar
-                </Button>
-                <Button variant="hero" size="lg">
-                  Fale conosco
-                </Button>
-              </div>
             </nav>
           </div>
         )}
